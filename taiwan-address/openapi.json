@@ -1,0 +1,131 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Taiwan Address to English Translator & Postal Code",
+    "version": "example-1",
+    "description": "Client example of the documented single-address endpoint. Three-digit postal hint; not address validation."
+  },
+  "servers": [
+    {
+      "url": "https://taiwan-address-to-english-translator-postal-code.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/v1/translate": {
+      "get": {
+        "operationId": "translateAddress",
+        "summary": "Translate a Taiwan address",
+        "security": [
+          {
+            "RapidAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-RapidAPI-Host",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "taiwan-address-to-english-translator-postal-code.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "style",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "post",
+                "full"
+              ]
+            }
+          },
+          {
+            "name": "include_village",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Documented example response; inspect warnings and unparsed fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "attribution": "資料來源：中華郵政股份有限公司、內政部，依政府資料開放授權條款-第1版提供。資料集名稱、年份與授權：/v1/meta",
+                  "input": "台北市大安區金山南路二段55號",
+                  "normalized": "臺北市大安區金山南路2段55號",
+                  "english": "No. 55, Sec. 2, Jinshan S. Rd., Da'an Dist., Taipei City 106, Taiwan (R.O.C.)",
+                  "components": {
+                    "zip3": "106",
+                    "zip6": null,
+                    "city": {
+                      "zh": "臺北市",
+                      "en": "Taipei City"
+                    },
+                    "district": {
+                      "zh": "大安區",
+                      "en": "Da'an Dist."
+                    },
+                    "village": null,
+                    "neighborhood": null,
+                    "road": {
+                      "zh": "金山南路",
+                      "en": "Jinshan S. Rd."
+                    },
+                    "section": 2,
+                    "lane": null,
+                    "alley": null,
+                    "sub_alley": null,
+                    "number": "55",
+                    "floor": null,
+                    "room": null
+                  },
+                  "warnings": [],
+                  "unparsed": "",
+                  "data_version": "2026-12-04-16ebc96cbc6e"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Other response; stop and review"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key"
+      }
+    }
+  }
+}
