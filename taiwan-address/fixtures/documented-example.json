@@ -1,0 +1,34 @@
+{
+  "attribution": "資料來源：中華郵政股份有限公司、內政部，依政府資料開放授權條款-第1版提供。資料集名稱、年份與授權：/v1/meta",
+  "input": "台北市大安區金山南路二段55號",
+  "normalized": "臺北市大安區金山南路2段55號",
+  "english": "No. 55, Sec. 2, Jinshan S. Rd., Da'an Dist., Taipei City 106, Taiwan (R.O.C.)",
+  "components": {
+    "zip3": "106",
+    "zip6": null,
+    "city": {
+      "zh": "臺北市",
+      "en": "Taipei City"
+    },
+    "district": {
+      "zh": "大安區",
+      "en": "Da'an Dist."
+    },
+    "village": null,
+    "neighborhood": null,
+    "road": {
+      "zh": "金山南路",
+      "en": "Jinshan S. Rd."
+    },
+    "section": 2,
+    "lane": null,
+    "alley": null,
+    "sub_alley": null,
+    "number": "55",
+    "floor": null,
+    "room": null
+  },
+  "warnings": [],
+  "unparsed": "",
+  "data_version": "2026-12-04-16ebc96cbc6e"
+}
